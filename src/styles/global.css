@@ -515,6 +515,11 @@ a.love:hover { background: #FBD3C3; }
    Responsive
    ========================================================================== */
 
+/* The two cards sit side by side: three columns would be too narrow for "@caminimagine". */
+@media (min-width: 1001px) and (max-width: 1380px) {
+  .loves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1180px) {
   :root { --gutter: 48px; --section-y: 80px; }
 
@@ -607,6 +612,7 @@ a.love:hover { background: #FBD3C3; }
 }
 
 @media (max-width: 380px) {
+  .love { padding: 14px 10px; font-size: 14px; overflow-wrap: anywhere; }
   .header .btn--dark { display: none; }
   .ticket { flex-direction: column; }
   .ticket__stub {
