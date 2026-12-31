@@ -38,6 +38,7 @@ First time on a new Mac: the project needs Node.js 24 and `npm install`. Help he
 ## Things to keep in mind
 
 - **New current job**: set `current: true` on it and remove it from the old one. Also update `jobTitle` and `employer` in `profile`, which search engines read.
+- **CV (PDF)**: it isn't rebuilt on deploy. After changing `src/data/site.ts` or the photo, run `npm run cv` and commit the new PDF.
 - **Title and description** (`title` and `description` in `profile`): this is what Google shows. Keep them under ~60 and ~155 characters.
 - **The design is deliberate.** Keep changes consistent with it: the same colours, rounded shapes, handwritten (Caveat) accents and slight tilts. Lighthouse flags low contrast on the orange accent text; that's a known, accepted design choice, so don't "fix" it unless asked.
 - **Avenir Next** is in the Bricolage font's fallbacks on purpose: it draws the "→" in dates. Leave it there, with `optimizedFallbacks: false`.

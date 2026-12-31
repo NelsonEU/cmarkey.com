@@ -1,0 +1,95 @@
+---
+// Print version of the site, turned into the downloadable PDF by `npm run cv`.
+import { Font, getImage } from 'astro:assets';
+import '../styles/global.css';
+import { profile, experience, education, skills, languages, loves } from '../data/site';
+import portrait from '../assets/profile.jpg';
+
+const photo = await getImage({ src: portrait, width: 400, format: 'jpg' });
+const site = new URL(profile.url).host;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{`${profile.name} · CV`}</title>
+    <Font cssVariable="--font-bricolage" />
+    <Font cssVariable="--font-caveat" />
+  </head>
+  <body>
+    <main class="cv">
+      <header>
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="role">{profile.jobTitle}</p>
+          <p>{profile.intro}</p>
+          <p class="contact">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.url}>{site}</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <span>Belgium</span>
+          </p>
+        </div>
+        <img src={photo.src} alt={`Portrait of ${profile.name}`} />
+      </header>
+      <div class="cols">
+        <section>
+          <h2>Experience</h2>
+          {experience.map((job) => (
+            <article>
+              <h3>{job.role}</h3>
+              <p class="meta">{job.where} · {job.when}</p>
+              {job.summary && <p>{job.summary}</p>}
+              {job.bullets && <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>}
+            </article>
+          ))}
+        </section>
+        <aside>
+          <h2>Education</h2>
+          {education.map((s) => (
+            <article>
+              <h3>{s.school}</h3>
+              <p class="meta">{s.city} · {s.when}</p>
+              <p>{s.note}</p>
+            </article>
+          ))}
+          <h2>Languages</h2>
+          {languages.map((l) => <p><strong>{l.name}</strong>: {l.level}</p>)}
+          <h2>Skills</h2>
+          <p>{skills.map((s) => s.label).join(' · ')}</p>
+          <h2>Interests</h2>
+          <p>{loves.map((l) => l.label.split(' · ')[0]).join(' · ')}</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  @page { size: A4; margin: 0; }
+  body { background: var(--white); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cv { width: 210mm; margin: 0 auto; font-size: 9.2pt; line-height: 1.4; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10mm;
+    padding: 9mm 14mm;
+    background: var(--sky);
+  }
+  header img { width: 32mm; height: 32mm; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 1mm solid var(--white); }
+  h1 { font-size: 29pt; font-weight: 800; letter-spacing: -0.01em; word-spacing: 0.08em; line-height: 1; }
+  .role { margin: 1.5mm 0; font-size: 12pt; font-weight: 700; color: var(--accent); }
+  .contact { display: flex; flex-wrap: wrap; gap: 1mm 5mm; margin-top: 2.5mm; font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10mm; padding: 7mm 14mm; }
+  h2 { margin: 5mm 0 2mm; font-size: 14pt; font-weight: 800; letter-spacing: -0.02em; }
+  h2:first-child { margin-top: 0; }
+  article { margin-bottom: 3.5mm; break-inside: avoid; }
+  h3 { font-size: 10.5pt; font-weight: 700; }
+  .meta { font-size: 8.5pt; font-weight: 600; color: var(--ink-muted); margin-bottom: 0.8mm; }
+  ul { padding-left: 4mm; margin-top: 0.8mm; }
+  li::marker { color: var(--accent); }
+</style>

@@ -5,7 +5,7 @@ import JobCard from '../components/JobCard.astro';
 import Ticket from '../components/Ticket.astro';
 import LoveItem from '../components/LoveItem.astro';
 import { getImage } from 'astro:assets';
-import { profile, experience, education, skills, loves } from '../data/site';
+import { profile, experience, education, skills, languages, loves } from '../data/site';
 import portrait from '../assets/profile.jpg';
 
 // The polaroid shows the photo at most ~360px wide (CSS crops it to 360×440):
@@ -25,6 +25,7 @@ const photo = await getImage({ src: portrait, width: 1080, widths: [360, 720, 10
         <div class="hero__links">
           <a href={`mailto:${profile.email}`} class="btn btn--accent">{profile.email}</a>
           <a href={profile.linkedin} class="btn btn--outline">LinkedIn</a>
+          <a href={profile.cv} class="btn btn--outline">My CV (PDF)</a>
         </div>
       </div>
       <div class="hero__visual">
@@ -72,6 +73,9 @@ const photo = await getImage({ src: portrait, width: 1080, widths: [360, 720, 10
         <div class="tags">
           {skills.map((s) => <span class:list={['tag', `tag--${s.color}`, s.tilt && `tilt-${s.tilt}`]}>{s.label}</span>)}
         </div>
+        <dl class="langs">
+          {languages.map((l) => <div><dt>{l.name}</dt><dd>{l.level}</dd></div>)}
+        </dl>
       </div>
 
       <div id="interests" class="card">
@@ -79,6 +83,17 @@ const photo = await getImage({ src: portrait, width: 1080, widths: [360, 720, 10
         <div class="loves">
           {loves.map((love) => <LoveItem love={love} />)}
         </div>
+      </div>
+    </section>
+
+    <section id="blog" class="blog">
+      <div class="card">
+        <div class="section__head">
+          <h2>Where I’ve travelled</h2>
+          <span class="hand">(and wrote about it)</span>
+        </div>
+        <p>{profile.blogIntro}</p>
+        <a href={profile.blog} hreflang="fr" class="btn btn--dark">Visit Cap Ailleurs</a>
       </div>
     </section>
   </main>
@@ -90,6 +105,11 @@ const photo = await getImage({ src: portrait, width: 1080, widths: [360, 720, 10
     </div>
     <div class="footer__bottom">
       <span>© {new Date().getFullYear()} {profile.name}</span>
+      <nav aria-label="Links">
+        <a href={profile.blog}>Cap Ailleurs</a>
+        <a href={profile.linkedin}>LinkedIn</a>
+        <a href={profile.instagram}>Instagram</a>
+      </nav>
     </div>
   </footer>
 </Base>

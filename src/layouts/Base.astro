@@ -21,7 +21,7 @@ const jsonLd = {
   email: `mailto:${profile.email}`,
   description: profile.description,
   address: { '@type': 'PostalAddress', addressCountry: 'BE' },
-  sameAs: [profile.linkedin, profile.instagram],
+  sameAs: [profile.linkedin, profile.instagram, profile.blog],
   jobTitle: profile.jobTitle,
   worksFor: { '@type': 'Organization', name: profile.employer },
   alumniOf: [...new Set(education.map((s) => s.school))].map((name) => ({

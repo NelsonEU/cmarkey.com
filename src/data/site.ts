@@ -12,6 +12,11 @@ export const profile = {
   email: 'hello@cmarkey.com',
   linkedin: 'https://www.linkedin.com/in/camille-markey/',
   instagram: 'https://www.instagram.com/caminimagine',
+  blog: 'https://capailleurs.cmarkey.com/',
+  blogIntro:
+    'When I travel, I like to keep a record of it all. That’s how Cap Ailleurs, my travel blog, was born: my itineraries, my favourite finds, the things that went wrong and lots of photos. It starts with three weeks in Japan, a country I’ve loved since I was 10.',
+  // Generated from this file by `npm run cv`: run it again after changing the content.
+  cv: '/camille-markey-cv.pdf',
   // For the JSON-LD. Update together with the current job in `experience`.
   jobTitle: 'Customer Care Officer',
   employer: 'Venthone S.A.',
@@ -132,8 +137,22 @@ export const skills: Skill[] = [
   { label: 'Communication', color: 'peach' },
   { label: 'Organisation', color: 'sky', tilt: 'r' },
   { label: 'Teamwork', color: 'mint' },
+  { label: 'IT support', color: 'peach', tilt: 'r' },
+  { label: 'QA testing', color: 'sun' },
+  { label: 'Writing guides', color: 'mint', tilt: 'l-sm' },
+  { label: 'CRM campaigns', color: 'sky' },
+  { label: 'Video editing', color: 'outline', tilt: 'r' },
   { label: 'Microsoft Office', color: 'outline' },
   { label: 'Procreate', color: 'outline', tilt: 'l-sm' },
+];
+
+export type Language = { name: string; level: string };
+
+export const languages: Language[] = [
+  { name: 'French', level: 'Native' },
+  { name: 'English', level: 'Upper intermediate (B2)' },
+  { name: 'Spanish', level: 'Conversational' },
+  { name: 'Italian', level: 'Basic, I understand more than I speak' },
 ];
 
 export type Love = {

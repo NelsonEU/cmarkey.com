@@ -426,6 +426,16 @@ img { display: block; max-width: 100%; }
 .tilt-l-sm { transform: rotate(-1.5deg); }
 .tilt-r { transform: rotate(2deg); }
 
+.langs { margin: 0; font-size: 17px; line-height: 1.4; }
+.langs div {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 2px solid var(--sky-light);
+}
+.langs dt { flex: 0 0 84px; font-weight: 700; }
+.langs dd { margin: 0; color: var(--ink-soft); }
+
 .loves {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -445,6 +455,16 @@ img { display: block; max-width: 100%; }
 .love svg { width: 36px; height: 36px; }
 a.love { background: var(--peach); }
 a.love:hover { background: #FBD3C3; }
+
+.blog { padding: 0 var(--gutter) var(--section-y); }
+.blog .card { align-items: flex-start; }
+.blog p {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 
 /* ---------- Footer ---------- */
 

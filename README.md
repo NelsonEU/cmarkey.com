@@ -44,6 +44,7 @@ The repository's Pages source must be set to **GitHub Actions** (Settings → Pa
 | Job, study, skill, interest, email or links | `src/data/site.ts`. The page, `llms.txt` and the JSON-LD all update from it |
 | Page title or search description | `title` and `description` in `src/data/site.ts` (keep them under ~60 and ~155 characters) |
 | Current job | Set `current: true` on it (yellow date pill and the "right now!" note), and update `jobTitle` and `employer` in `profile` |
+| CV (PDF) | Run `npm run cv` after changing the content: it prints the `/cv` page (`src/pages/cv.astro`) to `public/camille-markey-cv.pdf`. Needs Google Chrome |
 | Photo or favicon | Replace `src/assets/profile.jpg` or `src/assets/mini-profile.jpg`, keeping the exact file name |
 | Fonts | `fonts` in `astro.config.mjs`. They're downloaded from Google Fonts at build time and served from cmarkey.com, so visitors never contact Google |
 | Accent colour | `--accent` at the top of `src/styles/global.css` |

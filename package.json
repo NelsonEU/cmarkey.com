@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "cv": "bash scripts/make-cv.sh",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
