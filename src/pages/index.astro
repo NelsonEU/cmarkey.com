@@ -4,7 +4,13 @@ import Header from '../components/Header.astro';
 import JobCard from '../components/JobCard.astro';
 import Ticket from '../components/Ticket.astro';
 import LoveItem from '../components/LoveItem.astro';
+import { getImage } from 'astro:assets';
 import { profile, experience, education, skills, loves } from '../data/site';
+import portrait from '../assets/profile.jpg';
+
+// The polaroid shows the photo at most ~360px wide (CSS crops it to 360×440):
+// 1x, 2x and 3x versions, as WebP. It's above the fold, so it isn't lazy-loaded.
+const photo = await getImage({ src: portrait, width: 1080, widths: [360, 720, 1080], format: 'webp' });
 ---
 
 <Base>
@@ -23,7 +29,16 @@ import { profile, experience, education, skills, loves } from '../data/site';
       </div>
       <div class="hero__visual">
         <figure class="polaroid">
-          <img src={profile.image} alt={`Portrait of ${profile.name}`} width="360" height="440" />
+          <img
+            src={photo.src}
+            srcset={photo.srcSet.attribute}
+            sizes="(max-width: 1000px) min(352px, 88vw - 28px), 360px"
+            alt={`Portrait of ${profile.name}`}
+            width="360"
+            height="440"
+            fetchpriority="high"
+            decoding="async"
+          />
           <figcaption class="polaroid__caption hand">{profile.location}</figcaption>
         </figure>
         <div class="sticker" aria-hidden="true">

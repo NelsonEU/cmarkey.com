@@ -21,8 +21,9 @@
   --peach: #FDE4DA;
   --mint: #E3F0E6;
 
-  --font: 'Bricolage Grotesque', 'Avenir Next', sans-serif;
-  --hand: 'Caveat', cursive;
+  /* Set by the <Font> components in Base.astro (see astro.config.mjs). */
+  --font: var(--font-bricolage);
+  --hand: var(--font-caveat);
 
   --gutter: 80px;
   --section-y: 100px;

@@ -1,6 +1,35 @@
 ---
+import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
-import { profile } from '../data/site';
+import { profile, education } from '../data/site';
+import portrait from '../assets/profile.jpg';
+import mini from '../assets/mini-profile.jpg';
+
+// Square crops of the photos, resized at build time.
+const ogImage = await getImage({ src: portrait, width: 1200, format: 'jpg' });
+const favicon = await getImage({ src: mini, width: 48, format: 'png' });
+const appleIcon = await getImage({ src: mini, width: 180, format: 'png' });
+const ogImageUrl = new URL(ogImage.src, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${profile.url}#camille-markey`,
+  name: profile.name,
+  url: profile.url,
+  image: ogImageUrl,
+  email: `mailto:${profile.email}`,
+  description: profile.description,
+  address: { '@type': 'PostalAddress', addressCountry: 'BE' },
+  sameAs: [profile.linkedin, profile.instagram],
+  jobTitle: profile.jobTitle,
+  worksFor: { '@type': 'Organization', name: profile.employer },
+  alumniOf: [...new Set(education.map((s) => s.school))].map((name) => ({
+    '@type': 'EducationalOrganization',
+    name,
+  })),
+  knowsLanguage: profile.knowsLanguage,
+};
 ---
 
 <!doctype html>
@@ -8,15 +37,32 @@ import { profile } from '../data/site';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{profile.name}</title>
+    <title>{profile.title}</title>
     <meta name="description" content={profile.description} />
-    <link rel="icon" type="image/jpeg" href={profile.favicon} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="canonical" href={profile.url} />
+    <meta property="og:site_name" content="cmarkey.com" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={profile.title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:url" content={profile.url} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(ogImage.attributes.width)} />
+    <meta property="og:image:height" content={String(ogImage.attributes.height)} />
+    <meta property="og:image:alt" content={`Portrait of ${profile.name}`} />
+    <meta property="profile:first_name" content={profile.firstName} />
+    <meta property="profile:last_name" content={profile.lastName} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={profile.title} />
+    <meta name="twitter:description" content={profile.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#DCE8F5" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="icon" type="image/png" sizes="48x48" href={favicon.src} />
+    <link rel="apple-touch-icon" href={appleIcon.src} />
+    <!-- Self-hosted fonts (see astro.config.mjs). Only the Latin files are preloaded. -->
+    <Font cssVariable="--font-bricolage" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-caveat" preload={[{ subset: 'latin' }]} />
   </head>
   <body>
     <div class="page">

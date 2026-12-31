@@ -19,10 +19,13 @@ npm run check    # type-checks the project
 src/data/site.ts        All the content: profile, experience, education, skills, interests
 src/pages/index.astro   The page
 src/pages/sitemap.xml.ts Generates /sitemap.xml (lastmod = build date)
-src/layouts/Base.astro  <head>: meta tags, favicon, fonts
+src/pages/llms.txt.ts   Generates /llms.txt from the same data
+src/layouts/Base.astro  <head>: title, meta and social tags, JSON-LD, icons, fonts
+astro.config.mjs        Site URL and fonts (Bricolage Grotesque, Caveat), self-hosted
+src/assets/             Portrait and favicon photo, resized and converted at build time
 src/components/         Header, job cards, boarding-pass tickets, interest tiles
 src/styles/global.css   Design tokens (colours, fonts, spacing) and layout
-public/                 Copied as-is to the site root: CNAME, robots.txt, img/
+public/                 Copied as-is to the site root: CNAME, robots.txt
 ```
 
 ## Deployment
@@ -38,9 +41,13 @@ The repository's Pages source must be set to **GitHub Actions** (Settings → Pa
 
 | Change | Where |
 |---|---|
-| Job, study, skill, interest, email or links | `src/data/site.ts` |
-| Current job | Set `current: true` on it (yellow date pill and the "right now!" note) |
-| Photo or favicon | Replace `public/img/profile.jpg` or `public/img/mini-profile.jpg`, keeping the exact file name |
+| Job, study, skill, interest, email or links | `src/data/site.ts`. The page, `llms.txt` and the JSON-LD all update from it |
+| Page title or search description | `title` and `description` in `src/data/site.ts` (keep them under ~60 and ~155 characters) |
+| Current job | Set `current: true` on it (yellow date pill and the "right now!" note), and update `jobTitle` and `employer` in `profile` |
+| Photo or favicon | Replace `src/assets/profile.jpg` or `src/assets/mini-profile.jpg`, keeping the exact file name |
+| Fonts | `fonts` in `astro.config.mjs`. They're downloaded from Google Fonts at build time and served from cmarkey.com, so visitors never contact Google |
 | Accent colour | `--accent` at the top of `src/styles/global.css` |
 
-CSS file names include a content hash, so browsers pick up changes on the next deploy without any manual cache-busting.
+Use a large, square photo: the page, social previews and icons are all resized from it.
+
+CSS and image file names include a content hash, so browsers pick up changes on the next deploy without any manual cache-busting.

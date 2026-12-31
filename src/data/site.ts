@@ -5,11 +5,18 @@ export const profile = {
   firstName: 'Camille',
   lastName: 'Markey',
   url: 'https://cmarkey.com/',
-  description: 'Camille Markey: communication, languages, customer care, IT and operations.',
-  image: '/img/profile.jpg',
-  favicon: '/img/mini-profile.jpg',
+  // <title> and meta description: keep them under ~60 and ~155 characters.
+  title: 'Camille Markey · Customer Care & Multilingual Communication',
+  description:
+    'Camille Markey, Customer Care Officer based in Belgium. Translator by training (FR · EN · ES): IT support, QA, documentation and internal communication.',
   email: 'hello@cmarkey.com',
   linkedin: 'https://www.linkedin.com/in/camille-markey/',
+  instagram: 'https://www.instagram.com/caminimagine',
+  // For the JSON-LD. Update together with the current job in `experience`.
+  jobTitle: 'Customer Care Officer',
+  employer: 'Venthone S.A.',
+  // BCP 47 codes, for the JSON-LD. The sticker shows `languages`.
+  knowsLanguage: ['fr', 'en', 'es'],
   intro: 'Translator turned Customer Care Officer. I solve IT issues, write guides and make sure nobody gets lost.',
   location: 'Belgium based!',
   languages: 'FR · EN · ES',
@@ -143,7 +150,7 @@ export const loves: Love[] = [
   {
     label: 'Drawing · @caminimagine',
     icon: ['M17 3l4 4L8 20H4v-4L17 3z', 'M14 6l4 4'],
-    href: 'https://www.instagram.com/caminimagine',
+    href: profile.instagram,
   },
   { label: 'Skiing every winter', icon: ['M12 2v20', 'M3.5 7l17 10', 'M20.5 7l-17 10', 'M9 4l3 2 3-2', 'M9 20l3-2 3 2'] },
   { label: 'Summer hikes', icon: ['M2 20l7-12 4 6 3-4 6 10z'] },
