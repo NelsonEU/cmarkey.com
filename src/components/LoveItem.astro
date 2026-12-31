@@ -1,0 +1,24 @@
+---
+import type { Love } from '../data/site';
+
+interface Props {
+  love: Love;
+}
+const { love } = Astro.props;
+const Tag = love.href ? 'a' : 'div';
+---
+
+<Tag class="love" href={love.href}>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    {love.icon.map((d) => <path d={d} />)}
+  </svg>
+  <span>{love.label}</span>
+</Tag>

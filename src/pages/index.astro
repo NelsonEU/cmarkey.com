@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import JobCard from '../components/JobCard.astro';
+import Ticket from '../components/Ticket.astro';
+import LoveItem from '../components/LoveItem.astro';
+import { profile, experience, education, skills, loves } from '../data/site';
+---
+
+<Base>
+  <Header />
+
+  <main>
+    <section id="about" class="hero">
+      <div class="hero__text">
+        <div class="hero__hi hand">Hi there, I’m</div>
+        <h1>{profile.firstName}<br />{profile.lastName}</h1>
+        <p class="hero__intro">{profile.intro}</p>
+        <div class="hero__links">
+          <a href={`mailto:${profile.email}`} class="btn btn--accent">{profile.email}</a>
+          <a href={profile.linkedin} class="btn btn--outline">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <figure class="polaroid">
+          <img src={profile.image} alt={`Portrait of ${profile.name}`} width="360" height="440" />
+          <figcaption class="polaroid__caption hand">{profile.location}</figcaption>
+        </figure>
+        <div class="sticker" aria-hidden="true">
+          <strong>{profile.languages}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section--white">
+      <div class="section__head">
+        <h2>Where I’ve worked</h2>
+        <span class="hand">(the grown-up stuff)</span>
+      </div>
+      <div class="grid-2 grid-2--jobs">
+        {experience.map((job) => <JobCard job={job} />)}
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="section__head">
+        <h2>Where I’ve studied</h2>
+      </div>
+      <div class="grid-2 grid-2--tickets">
+        {education.map((study) => <Ticket study={study} />)}
+      </div>
+    </section>
+
+    <section class="grid-2 duo">
+      <div id="skills" class="card">
+        <h2>Things I’m good at</h2>
+        <div class="tags">
+          {skills.map((s) => <span class:list={['tag', `tag--${s.color}`, s.tilt && `tilt-${s.tilt}`]}>{s.label}</span>)}
+        </div>
+      </div>
+
+      <div id="interests" class="card">
+        <h2>Things I love</h2>
+        <div class="loves">
+          {loves.map((love) => <LoveItem love={love} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span class="footer__hi hand">Let’s keep in touch</span>
+      <a href={`mailto:${profile.email}`} class="footer__mail">{profile.email}</a>
+    </div>
+    <div class="footer__bottom">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+    </div>
+  </footer>
+</Base>

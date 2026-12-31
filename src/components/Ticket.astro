@@ -1,0 +1,22 @@
+---
+import type { Study } from '../data/site';
+
+interface Props {
+  study: Study;
+}
+const { study } = Astro.props;
+---
+
+<article class="ticket">
+  <div class:list={['ticket__stub', study.color && `ticket__stub--${study.color}`]}>
+    <span class:list={['ticket__code', { 'ticket__code--double': study.codes.length > 1 }]}>
+      {study.codes.map((code, i) => (i === 0 ? code : <Fragment><br /> {code}</Fragment>))}
+    </span>
+    <span class="ticket__city hand">{study.city}</span>
+  </div>
+  <div class="ticket__body">
+    <span class="ticket__date">{study.when}</span>
+    <h3>{study.school}</h3>
+    <p>{study.note}</p>
+  </div>
+</article>

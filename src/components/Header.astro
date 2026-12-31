@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/site';
+
+const sections = [
+  { href: '#experience', label: 'Worked' },
+  { href: '#education', label: 'Studied' },
+  { href: '#skills', label: 'Good at' },
+  { href: '#interests', label: 'Love' },
+];
+---
+
+<header class="header">
+  <a href="#about" class="logo">{profile.firstName.toLowerCase()}<span>.</span></a>
+  <nav class="nav" aria-label="Sections">
+    {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+  </nav>
+  <a href={`mailto:${profile.email}`} class="btn btn--dark">Say hello</a>
+</header>

@@ -1,0 +1,27 @@
+---
+import type { Job } from '../data/site';
+
+interface Props {
+  job: Job;
+}
+const { job } = Astro.props;
+---
+
+<article class="job">
+  <div class="job__top">
+    <span class:list={['pill', { 'pill--sun': job.current }]}>{job.when}</span>
+    {job.current && <span class="job__now hand">right now!</span>}
+  </div>
+  <h3>{job.role}</h3>
+  <div class="job__where">{job.where}</div>
+  {job.summary && <p>{job.summary}</p>}
+  {
+    job.bullets && (
+      <ul class="dots">
+        {job.bullets.map((b) => (
+          <li>{b}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>
